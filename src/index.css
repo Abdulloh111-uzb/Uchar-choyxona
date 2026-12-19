@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page: 255 248 238; /* warm cream  #FFF8EE */
+    --surface: 255 255 255; /* white       #FFFFFF */
+    --ink: 36 36 36; /* charcoal    #242424 */
+    --muted: 98 98 92;
+    --line: 232 222 205;
+    --brand: 23 77 56; /* forest green #174D38 */
+    --onbrand: 255 255 255;
+    --accent: 242 154 56; /* orange      #F29A38 */
+    --hero: 23 77 56;
+  }
+  .dark {
+    --page: 16 24 20;
+    --surface: 27 38 32;
+    --ink: 255 248 238;
+    --muted: 178 186 178;
+    --line: 50 64 56;
+    --brand: 96 184 141;
+    --onbrand: 10 28 20;
+    --accent: 242 154 56;
+    --hero: 14 46 34;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-onbrand hover:brightness-110;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-[#242424] hover:brightness-105;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface text-ink hover:border-brand;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-sm transition duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium transition hover:border-brand;
+  }
+  .chip-on {
+    @apply border-brand bg-brand text-onbrand;
+  }
+  .section {
+    @apply py-14 sm:py-20;
+  }
+}
+
+/* Leaflet tweaks */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
+.uc-pin {
+  background: transparent;
+  border: 0;
+}
